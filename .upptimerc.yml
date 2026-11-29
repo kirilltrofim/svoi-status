@@ -11,8 +11,10 @@ sites:
   - name: API
     url: https://api.svoihub.ru/health
     maxResponseTime: 5000
+  # Посредник уведомлений Telegram (Cloudflare Worker). С 26.11.2026 на workers.dev: tg.svoihub.ru после переезда
+  # DNS в Selectel не существует. Адрес проходит через воркер до серверов Telegram, так что проверяет весь путь.
   - name: Telegram-посредник
-    url: https://tg.svoihub.ru/oauth/.well-known/openid-configuration
+    url: https://svoi-telegram-relay.kirilltrofim.workers.dev/oauth/.well-known/openid-configuration
 
 assignees:
   - kirilltrofim
